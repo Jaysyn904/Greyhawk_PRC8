@@ -1,0 +1,16 @@
+//::///////////////////////////////////////////////
+//:: FileName bar_drink_nyrond
+//:://////////////////////////////////////////////
+//:://////////////////////////////////////////////
+//:: Created By: Script Wizard
+//:: Created On: 9/13/2007 10:15:49 AM
+//:://////////////////////////////////////////////
+void main()
+{
+	// Give the speaker the items
+	CreateItemOnObject("nyrondesewine", GetPCSpeaker(), 1);
+
+
+	// Remove some gold from the player
+	TakeGoldFromCreature(5, GetPCSpeaker(), FALSE);
+}

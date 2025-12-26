@@ -1,0 +1,16 @@
+//::///////////////////////////////////////////////
+//:: FileName bar_drink_lager
+//:://////////////////////////////////////////////
+//:://////////////////////////////////////////////
+//:: Created By: Script Wizard
+//:: Created On: 9/13/2007 10:15:06 AM
+//:://////////////////////////////////////////////
+void main()
+{
+	// Give the speaker the items
+	CreateItemOnObject("lortmillager", GetPCSpeaker(), 1);
+
+
+	// Remove some gold from the player
+	TakeGoldFromCreature(40, GetPCSpeaker(), FALSE);
+}

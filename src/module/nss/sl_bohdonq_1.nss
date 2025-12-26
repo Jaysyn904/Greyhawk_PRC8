@@ -1,0 +1,18 @@
+//::///////////////////////////////////////////////
+//:: FileName sl_bohdonq_1
+//:://////////////////////////////////////////////
+//:://////////////////////////////////////////////
+//:: Created By: Script Wizard
+//:: Created On: 7/23/2007 10:36:09 PM
+//:://////////////////////////////////////////////
+#include "nw_i0_tool"
+
+void main()
+{
+	// Give the speaker some XP
+	RewardPartyXP(3000, GetPCSpeaker());
+
+	// Give the speaker the items
+	CreateItemOnObject("sl_lyndontoken", GetPCSpeaker(), 1);
+
+}

@@ -1,0 +1,16 @@
+//::///////////////////////////////////////////////
+//:: FileName summomfeatcheck
+//:://////////////////////////////////////////////
+//:://////////////////////////////////////////////
+//:: Created By: Script Wizard
+//:: Created On: 2/2/2007 7:39:44 AM
+//:://////////////////////////////////////////////
+int StartingConditional()
+{
+
+	// Make sure the player has the required feats
+	if(!GetHasFeat(FEAT_ANIMAL_DOMAIN_POWER, GetPCSpeaker()))
+		return FALSE;
+
+	return TRUE;
+}

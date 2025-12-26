@@ -1,0 +1,94 @@
+//::///////////////////////////////////////////////
+//:: Summon Monster VII
+//:: NW_S0_Summon7
+//:://////////////////////////////////////////////
+#include "wm_include"
+#include "x2_inc_spellhook"
+void main()
+{
+    if (WildMagicOverride()) { return; }
+    //Declare major variables
+    int nMetaMagic = GetMetaMagicFeat();
+    object oMod  = GetModule();
+    int nLevel   = GetCasterLevel(OBJECT_SELF);
+    int nSummon  = GetLocalInt(oMod, "SUMMONTIME");
+    int nDuration;
+    if (nSummon > 0)
+        { nDuration = ((nLevel * nSummon) + 10); }
+    else
+        { nDuration = 24; }
+    string sResRef = "";     // ResRef of the creature to summon.
+    //Make metamagic check for extend
+    if (nMetaMagic == METAMAGIC_EXTEND)
+    {
+        nDuration = nDuration *2;   //Duration is +100%
+    }
+    // Check for a Book of Summons
+    object oBook = GetItemPossessedBy(OBJECT_SELF, "bookofsummons");
+    if ( oBook != OBJECT_INVALID )
+    {
+        sResRef = GetLocalString(oBook, "summons7");
+    }
+
+    if ( sResRef == "" )
+    {
+        // Either no Book of Summons, or variable not set.
+        // Go with the defaults.
+    int nRoll = d4();
+        if(GetHasFeat(FEAT_ANIMAL_DOMAIN_POWER))
+        {
+            switch (nRoll)
+            {
+                case 1:
+                    sResRef = "wog_airgreat001";
+                break;
+
+                case 2:
+                    sResRef = "wog_watergreat";
+                break;
+
+                case 3:
+                    sResRef = "wog_earthgreat";
+                break;
+
+                case 4:
+                    sResRef = "wog_firegreat001";
+                break;
+            }
+        }
+        else
+        {
+            switch (nRoll)
+            {
+                case 1:
+                    sResRef = "wog_s_airhuge001";
+                break;
+
+                case 2:
+                    sResRef = "WoG_S_WATERHUGE";
+                break;
+
+                case 3:
+                    sResRef = "WoG_S_EARTHHUGE";
+                break;
+
+                case 4:
+                    sResRef = "WoG_S_FIREHUGE";
+                break;
+            }
+        }
+    }
+
+    float fDuration;
+    if (nSummon > 0)
+        { fDuration = RoundsToSeconds(nDuration); }
+    else
+        { fDuration = HoursToSeconds(nDuration); }
+
+      effect eVis = EffectVisualEffect(VFX_FNF_SUMMON_MONSTER_1);
+      effect eSummon = EffectSummonCreature(sResRef);
+    //Apply the VFX impact and summon effect
+    ApplyEffectAtLocation(DURATION_TYPE_TEMPORARY, eVis, GetSpellTargetLocation());
+    ApplyEffectAtLocation(DURATION_TYPE_TEMPORARY, eSummon, GetSpellTargetLocation(), fDuration);
+}
+

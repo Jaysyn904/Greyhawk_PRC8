@@ -1,0 +1,18 @@
+//::///////////////////////////////////////////////
+//:: FileName tester
+//:://////////////////////////////////////////////
+//:://////////////////////////////////////////////
+//:: Created By: Script Wizard
+//:: Created On: 8/15/04 6:12:44 PM
+//:://////////////////////////////////////////////
+#include "nw_i0_tool"
+
+void main()
+{
+    // Give the speaker some gold
+    RewardPartyGP(1000, GetPCSpeaker());
+
+    // Give the speaker some XP
+    RewardPartyXP(2000, GetPCSpeaker());
+
+}

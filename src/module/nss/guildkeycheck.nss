@@ -1,0 +1,18 @@
+//::///////////////////////////////////////////////
+//:: FileName guildkeycheck
+//:://////////////////////////////////////////////
+//:://////////////////////////////////////////////
+//:: Created By: Script Wizard
+//:: Created On: 3/3/2007 5:05:26 PM
+//:://////////////////////////////////////////////
+#include "nw_i0_tool"
+
+int StartingConditional()
+{
+
+	// Make sure the PC speaker has these items in their inventory
+	if(!HasItem(GetPCSpeaker(), "TGKey"))
+		return FALSE;
+
+	return TRUE;
+}

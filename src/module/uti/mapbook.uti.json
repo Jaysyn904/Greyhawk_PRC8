@@ -1,0 +1,137 @@
+{
+  "__data_type": "UTI ",
+  "AddCost": {
+    "type": "dword",
+    "value": 96
+  },
+  "BaseItem": {
+    "type": "int",
+    "value": 74
+  },
+  "Charges": {
+    "type": "byte",
+    "value": 0
+  },
+  "Comment": {
+    "type": "cexostring",
+    "value": "Local Variables utilized by this item\r\n---------------------------------------------------------\r\n\r\nMapPages_FLAGS, int-type variable that keeps track of what pages the book contains. Bitwise encoded, 32 bits = 32 pages available. Rightmost bit is page 1 leftmost (sign) bit is page 32. When a bit is set the page exists in the book.\r\n\r\nIf you didn't understand that then just set it to zero and the book will be empty when created. Create some map pages along with it and let your players add the pages in themselves.\r\n\r\nSee the Regional Map item for more information about map pages and map books.\r\n\r\n\r\n\r\nThis item was added to your module as part of the Killer Map Books vault package by Axe Murderer.\r\n"
+  },
+  "Cost": {
+    "type": "dword",
+    "value": 100
+  },
+  "Cursed": {
+    "type": "byte",
+    "value": 0
+  },
+  "DescIdentified": {
+    "type": "cexolocstring",
+    "value": {
+      "0": "This book is used to hold regional maps. Activate it and target a PC to share the maps depicted in it with another PC. Target a map page or another map book to merge maps and books together. Target yourself to read it.\n\nCarrying a map book will affect  your mini-map behavior. If you enter a region depicted on one of the pages in your map book, your mini-map will be revealed.\n"
+    }
+  },
+  "Description": {
+    "type": "cexolocstring",
+    "value": {
+      "0": "A dusty tome which has seen lots of use.\n"
+    }
+  },
+  "Identified": {
+    "type": "byte",
+    "value": 1
+  },
+  "LocalizedName": {
+    "type": "cexolocstring",
+    "value": {
+      "0": "Book of Maps"
+    }
+  },
+  "ModelPart1": {
+    "type": "byte",
+    "value": 133
+  },
+  "PaletteID": {
+    "type": "byte",
+    "value": 0
+  },
+  "Plot": {
+    "type": "byte",
+    "value": 0
+  },
+  "PropertiesList": {
+    "type": "list",
+    "value": [
+      {
+        "__struct_id": 0,
+        "ChanceAppear": {
+          "type": "byte",
+          "value": 100
+        },
+        "CostTable": {
+          "type": "byte",
+          "value": 3
+        },
+        "CostValue": {
+          "type": "word",
+          "value": 13
+        },
+        "Param1": {
+          "type": "byte",
+          "value": 255
+        },
+        "Param1Value": {
+          "type": "byte",
+          "value": 0
+        },
+        "PropertyName": {
+          "type": "word",
+          "value": 15
+        },
+        "Subtype": {
+          "type": "word",
+          "value": 537
+        }
+      }
+    ]
+  },
+  "StackSize": {
+    "type": "word",
+    "value": 1
+  },
+  "Stolen": {
+    "type": "byte",
+    "value": 0
+  },
+  "Tag": {
+    "type": "cexostring",
+    "value": "MapBook"
+  },
+  "TemplateResRef": {
+    "type": "resref",
+    "value": "mapbook"
+  },
+  "VarTable": {
+    "type": "list",
+    "value": [
+      {
+        "__struct_id": 0,
+        "Name": {
+          "type": "cexostring",
+          "value": "MapPages_FLAGS"
+        },
+        "Type": {
+          "type": "dword",
+          "value": 1
+        },
+        "Value": {
+          "type": "int",
+          "value": 0
+        }
+      }
+    ]
+  },
+  "xModelPart1": {
+    "type": "word",
+    "value": 133
+  }
+}

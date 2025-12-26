@@ -1,0 +1,18 @@
+//::///////////////////////////////////////////////
+//:: FileName warlordsreward
+//:://////////////////////////////////////////////
+//:://////////////////////////////////////////////
+//:: Created By: Script Wizard
+//:: Created On: 1/9/2007 9:36:18 PM
+//:://////////////////////////////////////////////
+#include "nw_i0_tool"
+
+void main()
+{
+	// Give the speaker some gold
+	RewardPartyGP(500, GetPCSpeaker());
+
+	// Give the speaker some XP
+	RewardPartyXP(2000, GetPCSpeaker());
+
+}

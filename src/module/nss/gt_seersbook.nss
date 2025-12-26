@@ -1,0 +1,18 @@
+//::///////////////////////////////////////////////
+//:: FileName gt_seersbook
+//:://////////////////////////////////////////////
+//:://////////////////////////////////////////////
+//:: Created By: Script Wizard
+//:: Created On: 2/15/2009 3:30:40 PM
+//:://////////////////////////////////////////////
+#include "nw_i0_tool"
+
+int StartingConditional()
+{
+
+	// Make sure the PC speaker has these items in their inventory
+	if(!HasItem(GetPCSpeaker(), "specialbook001"))
+		return FALSE;
+
+	return TRUE;
+}

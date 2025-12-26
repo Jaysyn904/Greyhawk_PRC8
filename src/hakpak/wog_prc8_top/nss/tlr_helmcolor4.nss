@@ -1,0 +1,21 @@
+//::///////////////////////////////////////////////
+//:: Tailoring - Dye Helm Color 4
+//:: tlr_helmcolor4.nss
+//:://////////////////////////////////////////////
+/*
+    Sets the color to 4.
+*/
+//:://////////////////////////////////////////////
+//:: Created By: Stacy L. Ropella
+//:: from Mandragon's mil_tailor
+//:: Modified By: The Krit
+//:://////////////////////////////////////////////
+
+#include "tlr_include"
+
+
+void main()
+{
+    DyeArmor(OBJECT_SELF, INVENTORY_SLOT_HEAD, 4);
+}
+

@@ -1,0 +1,9 @@
+//::///////////////////////////////////////////////
+//:: Sets Respawn Point to Nulb
+//:://////////////////////////////////////////////
+void main()
+{
+    // Set the variables
+    SetLocalInt(GetPCSpeaker(), "ResPointInt", 10);
+
+}

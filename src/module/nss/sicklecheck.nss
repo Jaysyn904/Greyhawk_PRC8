@@ -1,0 +1,18 @@
+//::///////////////////////////////////////////////
+//:: FileName sicklecheck
+//:://////////////////////////////////////////////
+//:://////////////////////////////////////////////
+//:: Created By: Script Wizard
+//:: Created On: 1/2/04 12:02:54 PM
+//:://////////////////////////////////////////////
+#include "nw_i0_tool"
+
+int StartingConditional()
+{
+
+	// Make sure the PC speaker has these items in their inventory
+	if(!HasItem(GetPCSpeaker(), "item002"))
+		return FALSE;
+
+	return TRUE;
+}

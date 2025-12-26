@@ -1,0 +1,21 @@
+//::///////////////////////////////////////////////
+//:: Tailor - Buy Helm
+//:: tlr_buyhelm.nss
+//:://////////////////////////////////////////////
+/*
+
+*/
+//:://////////////////////////////////////////////
+//:: Created By: Stacy L. Ropella
+//:: from Mandragon's mil_tailor
+//:: Modified By: The Krit
+//:://////////////////////////////////////////////
+
+#include "tlr_include"
+
+
+void main()
+{
+    object oHelm = GetTailorHelmet();
+    DelayActionEquipItem(0.5, OBJECT_SELF, oHelm, INVENTORY_SLOT_HEAD);
+}

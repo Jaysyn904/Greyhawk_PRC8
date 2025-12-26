@@ -1,0 +1,20 @@
+
+int StartingConditional()
+{
+   int nMyNum = GetLocalInt(OBJECT_SELF, "dmfi_dmwOffset");
+   SetLocalInt(OBJECT_SELF, "dmfi_dmwOffset", nMyNum+1);
+
+   object oMySpeaker = GetPCSpeaker();
+
+   string sMyString = GetLocalString(oMySpeaker, "dmw_dialog" + IntToString(nMyNum));
+
+   if(sMyString == "")
+   {
+      return FALSE;
+   }
+   else
+   {
+      SetCustomToken(8000 + nMyNum, sMyString);
+      return TRUE;
+   }
+}

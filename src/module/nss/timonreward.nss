@@ -1,0 +1,18 @@
+//::///////////////////////////////////////////////
+//:: FileName timonreward
+//:://////////////////////////////////////////////
+//:://////////////////////////////////////////////
+//:: Created By: Script Wizard
+//:: Created On: 1/2/04 2:18:27 PM
+//:://////////////////////////////////////////////
+#include "nw_i0_tool"
+
+void main()
+{
+	// Give the speaker some gold
+	RewardPartyGP(3000, GetPCSpeaker());
+
+	// Give the speaker some XP
+	RewardPartyXP(1800, GetPCSpeaker());
+
+}

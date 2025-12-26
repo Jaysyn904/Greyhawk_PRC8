@@ -1,0 +1,16 @@
+//::///////////////////////////////////////////////
+//:: FileName bardrinks_spirit
+//:://////////////////////////////////////////////
+//:://////////////////////////////////////////////
+//:: Created By: Script Wizard
+//:: Created On: 9/13/2007 10:00:37 AM
+//:://////////////////////////////////////////////
+void main()
+{
+	// Give the speaker the items
+	CreateItemOnObject("nw_it_mpotion022", GetPCSpeaker(), 1);
+
+
+	// Remove some gold from the player
+	TakeGoldFromCreature(3, GetPCSpeaker(), FALSE);
+}

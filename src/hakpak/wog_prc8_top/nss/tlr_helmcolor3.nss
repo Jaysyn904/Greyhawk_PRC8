@@ -1,0 +1,21 @@
+//::///////////////////////////////////////////////
+//:: Tailoring - Dye Helm Color 3
+//:: tlr_helmcolor3.nss
+//:://////////////////////////////////////////////
+/*
+    Sets the color to 3.
+*/
+//:://////////////////////////////////////////////
+//:: Created By: Stacy L. Ropella
+//:: from Mandragon's mil_tailor
+//:: Modified By: The Krit
+//:://////////////////////////////////////////////
+
+#include "tlr_include"
+
+
+void main()
+{
+    DyeArmor(OBJECT_SELF, INVENTORY_SLOT_HEAD, 3);
+}
+

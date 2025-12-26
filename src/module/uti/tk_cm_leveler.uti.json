@@ -1,0 +1,148 @@
+{
+  "__data_type": "UTI ",
+  "AddCost": {
+    "type": "dword",
+    "value": 247
+  },
+  "BaseItem": {
+    "type": "int",
+    "value": 24
+  },
+  "Charges": {
+    "type": "byte",
+    "value": 0
+  },
+  "Comment": {
+    "type": "cexostring",
+    "value": "Allows a caster to set a potion, scroll, or wand to receive a lower than normal caster level when being enchanted.\r\n\r\nThe weight reduction is both a convenience for physically weak mages and a cost inflater so a higher Lore is required to identify this."
+  },
+  "Cost": {
+    "type": "dword",
+    "value": 500
+  },
+  "Cursed": {
+    "type": "byte",
+    "value": 0
+  },
+  "DescIdentified": {
+    "type": "cexolocstring",
+    "value": {
+      "0": "Beryl the Gifted was so named not for her natural gifts -- of which she had few -- but for the scrolls given to her by her sister, Briana. For, while Briana showed magical aptitude and determination, Beryl showed only a sorceress' flamboyance. Briana sought to help her sister, often scribing notes for the various spells she knew. This seemed to help for a time.\n\nHowever, eventually the day came when Beryl could no longer use her sister's notes. That was when they realized that Beryl was not casting spells aided by the notes, but was in fact casting spells *from* the notes; Briana's notes were in fact spell scrolls. Unfortunately, this discovery came in a rather public forum, leading to Beryl's name and humiliation.\n\nThe sisters soon came to realize that the problem lay in the strength of Briana's magic; it had progressed beyond what Beryl could safely fake. Briana still sought to help her sister, and eventually contrived a Level Setter, which would allow her to scribe notes of lesser power. Thus, the sisters were able to reclaim some of their prestige, with Briana supplying the power and Beryl supplying the flair.\n\nCopies of this device have since been made. These copies are capable of affecting all enchantable items, not just scrolls."
+    }
+  },
+  "Description": {
+    "type": "cexolocstring",
+    "value": {
+      "0": "This unusual crystal is set in a lightweight, flat base. A glowing spot on the crystal rises to the top when the base is held perfectly horizontal."
+    }
+  },
+  "Identified": {
+    "type": "byte",
+    "value": 0
+  },
+  "LocalizedName": {
+    "type": "cexolocstring",
+    "value": {
+      "0": "Level Setter"
+    }
+  },
+  "ModelPart1": {
+    "type": "byte",
+    "value": 48
+  },
+  "PaletteID": {
+    "type": "byte",
+    "value": 64
+  },
+  "Plot": {
+    "type": "byte",
+    "value": 0
+  },
+  "PropertiesList": {
+    "type": "list",
+    "value": [
+      {
+        "__struct_id": 0,
+        "ChanceAppear": {
+          "type": "byte",
+          "value": 100
+        },
+        "CostTable": {
+          "type": "byte",
+          "value": 10
+        },
+        "CostValue": {
+          "type": "word",
+          "value": 4
+        },
+        "Param1": {
+          "type": "byte",
+          "value": 255
+        },
+        "Param1Value": {
+          "type": "byte",
+          "value": 0
+        },
+        "PropertyName": {
+          "type": "word",
+          "value": 11
+        },
+        "Subtype": {
+          "type": "word",
+          "value": 0
+        }
+      },
+      {
+        "__struct_id": 0,
+        "ChanceAppear": {
+          "type": "byte",
+          "value": 100
+        },
+        "CostTable": {
+          "type": "byte",
+          "value": 3
+        },
+        "CostValue": {
+          "type": "word",
+          "value": 13
+        },
+        "Param1": {
+          "type": "byte",
+          "value": 255
+        },
+        "Param1Value": {
+          "type": "byte",
+          "value": 0
+        },
+        "PropertyName": {
+          "type": "word",
+          "value": 15
+        },
+        "Subtype": {
+          "type": "word",
+          "value": 329
+        }
+      }
+    ]
+  },
+  "StackSize": {
+    "type": "word",
+    "value": 1
+  },
+  "Stolen": {
+    "type": "byte",
+    "value": 0
+  },
+  "Tag": {
+    "type": "cexostring",
+    "value": "tk_cm_leveler"
+  },
+  "TemplateResRef": {
+    "type": "resref",
+    "value": "tk_cm_leveler"
+  },
+  "xModelPart1": {
+    "type": "word",
+    "value": 48
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "__data_type": "UTI ",
+  "AddCost": {
+    "type": "dword",
+    "value": 247
+  },
+  "BaseItem": {
+    "type": "int",
+    "value": 29
+  },
+  "Charges": {
+    "type": "byte",
+    "value": 0
+  },
+  "Comment": {
+    "type": "cexostring",
+    "value": "Local Variables utilized by this item\r\n---------------------------------------------------------\r\n\r\nMapRegion, int-type variable used to determine what region of the game world is depicted on the map page. Value must be in the range 1-32. Any other value makes the map blank.\r\n\r\nSetting the MapRegion variable to, say, 22 makes the map depict all areas of the module that have been associated with game world region number 22. Entering any area assigned to region 22 while carrying map page 22 will make the mini-map be revealed.\r\n\r\n\r\n\r\nThis item was added to your module as part of the Killer Map Books vault package by Axe Murderer.\r\n"
+  },
+  "Cost": {
+    "type": "dword",
+    "value": 250
+  },
+  "Cursed": {
+    "type": "byte",
+    "value": 0
+  },
+  "DescIdentified": {
+    "type": "cexolocstring",
+    "value": {
+      "0": "This is a regional map depicting an entire region of the world. Activate it and target a PC to share the map information depicted on it with another PC. Target a map book to store the page in that book. Target yourself to read it.\n\nCarrying a region map will affect  your mini-map behavior. If you enter a region that you have a map depicting, your mini-map will be revealed.\n\nThis map should include Borderkeep and all of its surrounding regions.\n"
+    }
+  },
+  "Description": {
+    "type": "cexolocstring",
+    "value": {
+      "0": "A worn parchment."
+    }
+  },
+  "Identified": {
+    "type": "byte",
+    "value": 1
+  },
+  "LocalizedName": {
+    "type": "cexolocstring",
+    "value": {
+      "0": "Map of the Borderkeep & Surrounding Regions"
+    }
+  },
+  "ModelPart1": {
+    "type": "byte",
+    "value": 30
+  },
+  "PaletteID": {
+    "type": "byte",
+    "value": 0
+  },
+  "Plot": {
+    "type": "byte",
+    "value": 0
+  },
+  "PropertiesList": {
+    "type": "list",
+    "value": [
+      {
+        "__struct_id": 0,
+        "ChanceAppear": {
+          "type": "byte",
+          "value": 100
+        },
+        "CostTable": {
+          "type": "byte",
+          "value": 3
+        },
+        "CostValue": {
+          "type": "word",
+          "value": 13
+        },
+        "Param1": {
+          "type": "byte",
+          "value": 255
+        },
+        "Param1Value": {
+          "type": "byte",
+          "value": 0
+        },
+        "PropertyName": {
+          "type": "word",
+          "value": 15
+        },
+        "Subtype": {
+          "type": "word",
+          "value": 537
+        }
+      }
+    ]
+  },
+  "StackSize": {
+    "type": "word",
+    "value": 1
+  },
+  "Stolen": {
+    "type": "byte",
+    "value": 0
+  },
+  "Tag": {
+    "type": "cexostring",
+    "value": "MapPage"
+  },
+  "TemplateResRef": {
+    "type": "resref",
+    "value": "mappagebkf"
+  },
+  "VarTable": {
+    "type": "list",
+    "value": [
+      {
+        "__struct_id": 0,
+        "Name": {
+          "type": "cexostring",
+          "value": "MapRegion"
+        },
+        "Type": {
+          "type": "dword",
+          "value": 1
+        },
+        "Value": {
+          "type": "int",
+          "value": 2
+        }
+      }
+    ]
+  },
+  "xModelPart1": {
+    "type": "word",
+    "value": 30
+  }
+}

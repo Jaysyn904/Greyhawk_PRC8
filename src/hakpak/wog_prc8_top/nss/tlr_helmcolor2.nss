@@ -1,0 +1,21 @@
+//::///////////////////////////////////////////////
+//:: Tailoring - Dye Helm Color 2
+//:: tlr_helmcolor2.nss
+//:://////////////////////////////////////////////
+/*
+    Sets the color to 2.
+*/
+//:://////////////////////////////////////////////
+//:: Created By: Stacy L. Ropella
+//:: from Mandragon's mil_tailor
+//:: Modified By: The Krit
+//:://////////////////////////////////////////////
+
+#include "tlr_include"
+
+
+void main()
+{
+    DyeArmor(OBJECT_SELF, INVENTORY_SLOT_HEAD, 2);
+}
+

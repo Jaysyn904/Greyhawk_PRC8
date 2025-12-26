@@ -1,0 +1,15 @@
+//::///////////////////////////////////////////////
+//:: FileName summons21
+//:://////////////////////////////////////////////
+//:://////////////////////////////////////////////
+//:: Created By: Script Wizard
+//:: Created On: 2/1/2007 8:25:47 AM
+//:://////////////////////////////////////////////
+void main()
+{
+    // Set the variables
+    object book;
+    object oPC;
+    book = GetItemPossessedBy(GetPCSpeaker(),"bookofsummons");
+    SetLocalString(book, "summons2", "nw_s_boardire");
+}
