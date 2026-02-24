@@ -24,6 +24,15 @@ const int SPELL_BCM_RENDING_CLAWS			= 17997;
 
 //:: Complete Warrior
 const int SPELL_RANGED_DISARM				= 3493;
+const int SPELL_FT_FREEZING_LIFEBLOOD		= 17968;
+const int SPELL_FT_PAIN_TOUCH				= 17970;
+
+//:: Oriental Adventures
+const int SPELL_FT_CHOKE_HOLD				= 17966;
+const int SPELL_FT_FALLING_STAR_STRIKE		= 17967;
+const int SPELL_FT_KI_SHOUT					= 17969;
+const int SPELL_FT_UNBALANCING_STRIKE		= 17971;
+
 
 //:: Tome of Battle
 const int SPELL_TOB_SNAP_KICK				= 3794;
@@ -443,14 +452,14 @@ const int SPELL_PHANTOM_STEED                       = 2347;
 const int SPELL_GASEOUS_FORM                        = 2348;
 
 //:: Racial spell additions
-const int SPIRETOP_FOG_CLOUD_BREATH					= 1487; //:: Spiretop Dragon
-const int MEPHLING_BREATH_WEAPON					= 1488; //:: Mephlings
-const int SPELL_ARANEA_ALTER						= 1489;	//:: Aranea
+const int SPIRETOP_FOG_CLOUD_BREATH					= 1487; 	//:: Spiretop Dragon
+const int MEPHLING_BREATH_WEAPON					= 1488; 	//:: Mephlings
+const int SPELL_ARANEA_ALTER						= 1489;		//:: Aranea
 const int SPELL_ARANEA_ALTER_HUMANOID				= 1490;
 const int SPELL_ARANEA_ALTER_HYBRID					= 1491;
 const int SPELL_ARANEA_ALTER_SPIDER					= 1492;
 const int SPELL_ARANEA_WEB							= 1493;
-const int SPELL_MUCK_SQUIRT							= 1494;	//:: Muckdweller
+const int SPELL_MUCK_SQUIRT							= 1494;		//:: Muckdweller
 const int SPELL_RAKSHASA_DISGUISE                   = 1951;
 const int SPELL_FEYRI_ALTER                         = 1955;
 const int SPELL_NIXIE_WATERBREATHING                = 1956;
@@ -546,6 +555,18 @@ const int SPELL_LASHEMOI_STRENGTH                   = 19012;
 const int SPELL_TURLEMOI_STRENGTH                   = 19013;
 const int SPELL_HADRIMOI_STRENGTH                   = 19014;
 const int SPELL_GLOURA_GRACE                        = 19015;
+
+const int SPELL_SHYFT_ETHEREAL_JAUNT				= 17977;	//:: Shyft
+
+const int SPELL_MECHA_SHOCKING_GRASP				= 17978;	//:: Mechanatrix
+
+const int SPELL_MAELUTH_FIEND_HAMMER				= 17979;	//:: Maeloth
+
+const int SPELL_WISPLING_CHANGE_SHAPE_LEARN			= 17980;	//:: Wispling
+const int SPELL_WISPLING_CHANGE_SHAPE_OPTIONS		= 17981;
+const int SPELL_WISPLING_CHANGE_SHAPE_TRUE			= 17982;
+const int SPELL_WISPLING_CHANGE_SHAPE_QS1			= 17983;
+const int SPELL_WISPLING_CHANGE_SHAPE_QS2			= 17984;
 
 // Poison system spells
 const int SPELL_POISONED_WEAPON                     = 2880;

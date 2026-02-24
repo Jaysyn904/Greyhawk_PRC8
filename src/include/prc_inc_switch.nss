@@ -76,7 +76,7 @@
 
  /* This variable MUST be updated with every new version of the PRC!!! */
 
- const string PRC_VERSION                           = "PRC8 4.76";
+ const string PRC_VERSION                           = "PRC8 4.85";
 
  /* This variable MUST be updated every time 'assemble_spellbooks.bat' is run!!! */
 
@@ -85,6 +85,13 @@
 /******************************************************************************\
 *                                  Spell switches                              *
 \******************************************************************************/
+
+/**  
+ * Show detailed spell resistance check information to the caster  
+ * When enabled, displays the roll vs SR values when checking spell resistance  
+ */  
+const string PRC_SHOW_SR_CHECK_DETAILS = "PRC_SHOW_SR_CHECK_DETAILS";
+
 
 /** Material Components
  * Set switch to 1 to activate this
@@ -608,7 +615,7 @@ const string PRC_PSIONIC_SLAYER_REQUIRE_KILL_TOKEN       = "PRC_PSIONIC_SLAYER_R
  * Hybrid Form Shapchange.
  *
  * This switch allows the Werewolf class to be toggled to use the PRC Shifter
- * Shapchange code instead.
+ * Shapechange code instead.
  *
  * Type: Int
  * Values: 0 [Default] (Werewolf Hybrid Shapchange uses Bioware Polymorph)
@@ -1574,7 +1581,7 @@ const string PRC_PSI_ASTRAL_SEED_RESPAWN_DELAY_X1000        = "PRC_PSI_ASTRAL_SE
  * If this flag is set, the XP loss is completely eliminated. The standard PRC event hook script
  * of "prc_pw_astralseed" may be used to script any additional effects to occure upon Astral Seed
  * respawning, including scripting specific XP loss amount.
- * Type: Int
+ * Type: Int 
  * Values: 0 [Default] (Not set: lose 1 level worth of XP upon Astral Seed respawn)
  *         1           (Any potitive value: Remove all XP loss from Astral Seed respawn)
  */
@@ -2386,7 +2393,15 @@ const string PRC_XP_MAX_LEVEL_DIFF                   = "PRC_XP_MAX_LEVEL_DIFF";
  */
 const string PRC_XP_GIVE_XP_TO_NON_PC_FACTIONS       = "PRC_XP_GIVE_XP_TO_NON_PC_FACTIONS";
 
+/******************************************************************************\
+*                      		NWNxEE switches									   *
+\******************************************************************************/
 
+//:: This switch enables the PRC8 -> NWNxEE shims.  Don't use without NWNxEE
+const string PRC_PRCX_ENABLED							= "PRC_PRCX_ENABLED";
+
+//:: This switch is set automatically after prc_onmodload detects NWNxEE.
+const string PRC_NWNXEE_ENABLED                         = "PRC_NWNXEE_ENABLED";
 
 
 /******************************************************************************\
@@ -2509,10 +2524,6 @@ const string PRC_LETOSCRIPT_PORTAL_PASSWORD          = "PRC_LETOSCRIPT_PORTAL_PA
  * multiple characters have the same name)
  */
 const string PRC_LETOSCRIPT_GETNEWESTBIC             = "PRC_LETOSCRIPT_GETNEWESTBIC";
-
-//This switch is set automatically after prc_onmodload detects NWNX_Funcs plugin
-const string PRC_NWNX_FUNCS                          = "PRC_NWNX_FUNCS";
-
 
 /******************************************************************************\
 *                          ConvoCC switches  [DEFUNCT]                         *

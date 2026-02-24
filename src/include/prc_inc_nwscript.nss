@@ -9,6 +9,8 @@ const int PRC_SIZEMASK_SIMPLE = 4;         // 'simple' size changes that have si
 
 const int PRC_SIZEMASK_ALL = 7;            // PRC_SIZEMASK_NORMAL | PRC_SIZEMASK_NOABIL | PRC_SIZEMASK_SIMPLE
 
+const int PRC_SIZEMASK_PRC = 0x08; // For systems that need PRC size scale
+
 //wrapper for biowares GetSpellId()
 //used for actioncastspell
 int PRCGetSpellId(object oCaster = OBJECT_SELF);
@@ -559,7 +561,6 @@ int PRCGetCreatureSize(object oObject = OBJECT_SELF, int nSizeMask = PRC_SIZEMAS
     if (DEBUG) DoDebug("PRCGetCreatureSize, returning size: "+IntToString(nSize));
     return nSize;
 }
-
 int GetIsChakraBound(object oMeldshaper, int nChakra)
 {
 	int nTest = GetLocalInt(oMeldshaper, "BoundMeld"+IntToString(nChakra));

@@ -187,6 +187,7 @@ void SetupCharacterData(object oPC)
                 case CLASS_TYPE_MASTER_OF_SHADOW:      sScript = "shd_mastershadow";                break;
                 case CLASS_TYPE_MIGHTY_CONTENDER_KORD: sScript = "prc_contendkord";                 break;
                 case CLASS_TYPE_MORNINGLORD:           sScript = "prc_morninglord";                 break;
+				case CLASS_TYPE_MONK:				   sScript = "prc_monk";						break;
                 case CLASS_TYPE_NIGHTSHADE:            sScript = "prc_nightshade";                  break;
                 case CLASS_TYPE_NINJA:                 sScript = "prc_ninjca";                      break;
                 case CLASS_TYPE_OLLAM:                 sScript = "prc_ollam";                       break;
@@ -361,12 +362,14 @@ void EvalPRCFeats(object oPC)
     if(oPC == GetLocalObject(GetModule(), "ccc_active_pc"))
         return;
 
+	if(GetHasFeat(FEAT_COMBAT_FOCUS, oPC)) ExecuteScript("prc_combatfocus", oPC);
+
     int nGeneration = PRC_NextGeneration(GetLocalInt(oPC, PRC_EvalPRCFeats_Generation));
     if (DEBUG > 1) DoDebug("EvalPRCFeats Generation: " + IntToString(nGeneration));
     SetLocalInt(oPC, PRC_EvalPRCFeats_Generation, nGeneration);
 
     //permanent ability changes
-    if(GetPRCSwitch(PRC_NWNX_FUNCS))
+    if(GetPRCSwitch(PRC_NWNXEE_ENABLED))
         ExecuteScript("prc_nwnx_funcs", oPC);
 
     //Add IP Feats to the hide
@@ -1571,7 +1574,7 @@ void BarbarianRage(object oPC)
 	if (nLevel > 0)
 	{
 		// Spell Rage: starts at 1st level, +1 use every 5 Rage Mage levels
-		int nUses = 1 + ((nLevel - 1) / 5);
+		int nUses = 1 + (nLevel / 5);
 
 		FeatUsePerDay(oPC, FEAT_SPELL_RAGE, -1, nUses);
 	}

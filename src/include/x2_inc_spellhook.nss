@@ -327,8 +327,25 @@ int ArcaneSpellFailure(object oCaster, int nCastingClass, int nSpellLevel, int n
             default: break;
         }
     }
-    // Hexblade can cast in light/medium armour and while using small shield.
-    else if(nCastingClass == CLASS_TYPE_HEXBLADE)
+	
+	// Hexblade can cast in light armour only.  
+	else if(nCastingClass == CLASS_TYPE_HEXBLADE)  
+	{  
+		//armors  
+		switch(nAC)  
+		{  
+			case 1: nASF -=  5; break; //light  
+			case 2: nASF -= 10; break; //light  
+			case 3: nASF -= 20; break; //light  
+			case 4: nASF = bBattleCaster ? 0 : nASF; break; //medium with Battlecaster  
+			case 5: nASF = bBattleCaster ? 0 : nASF; break; //medium with Battlecaster  
+			default: break;  
+		}  
+	}
+	
+    // WRONG: Hexblade can cast in light/medium armour and while using small shield.
+	//:: RIGHT: Hexblades are proficient with all simple and martial weapons, and with light armor but not with shields.
+/*     else if(nCastingClass == CLASS_TYPE_HEXBLADE)
     {
         //shields
         if(GetBaseItemType(oShield) == BASE_ITEM_SMALLSHIELD) nASF -= 5;
@@ -345,7 +362,7 @@ int ArcaneSpellFailure(object oCaster, int nCastingClass, int nSpellLevel, int n
             case 8: nASF -= bBattleCaster ? 45 : 0; break;
             default: break;
         }
-    }
+    } */
     // Bards cannot cast in light armour and while using small shield in 3e
 /*     else if(nCastingClass == CLASS_TYPE_BARD)
     {
@@ -519,7 +536,34 @@ int SilenceDeafnessFailure(object oCaster, int nSpellLevel, int nMetamagic, stri
     return FALSE;
 }
 
-int Forsaker(object oCaster, object oTarget)
+int Forsaker(object oCaster, object oTarget)  
+{  
+    // Friendly spells autofail on Forsakers  
+    if (GetLevelByClass(CLASS_TYPE_FORSAKER, oTarget) && GetIsFriend(oTarget, oCaster))  
+    {  
+        FloatingTextStringOnCreature("Target is a Forsaker, spell failed!", oCaster, FALSE);  
+        return FALSE;  
+    }  
+      
+    // Forsakers can't use magic
+    if (GetLevelByClass(CLASS_TYPE_FORSAKER, oCaster))  
+    {  
+        object oSpellCastItem = PRCGetSpellCastItem();  
+          
+        // Allow alchemical items  
+        if(GetIsObjectValid(oSpellCastItem) && GetIsAlchemical(oSpellCastItem))  
+        {  
+            return TRUE;  
+        }  
+          
+        FloatingTextStringOnCreature("Forsakers cannot cast spells!", oCaster, FALSE);  
+        return FALSE;  
+    }      
+          
+    return TRUE;      
+}
+
+/* int Forsaker(object oCaster, object oTarget)
 {
 	// Friendly spells autofail on Forsakers
 	if (GetLevelByClass(CLASS_TYPE_FORSAKER, oTarget) && GetIsFriend(oTarget, oCaster))
@@ -536,7 +580,7 @@ int Forsaker(object oCaster, object oTarget)
 	}	
 		
 	return TRUE;	
-}
+} */
 
 int NSB_SpellCast(object oCaster, int nSpellID, int nCastingClass, int nMetamagic, int nSpellbookType, string sComponent, object oSpellCastItem)
 {
@@ -1585,11 +1629,7 @@ int CheckSecondaryPrC(object oPC = OBJECT_SELF)
 		if (GetHasFeat(FEAT_UNSEEN_SPELLCASTING_BEGUILER)) return TRUE;
 		if (GetHasFeat(FEAT_VIRTUOSO_SPELLCASTING_BEGUILER)) return TRUE;
 		if (GetHasFeat(FEAT_WILDMAGE_SPELLCASTING_BEGUILER)) return TRUE;
-		if (GetHasFeat(FEAT_WWOC_SPELLCASTING_BEGUILER)) return TRUE;
-
-
-
-	
+		if (GetHasFeat(FEAT_WWOC_SPELLCASTING_BEGUILER)) return TRUE;	
 	}
 	if (bDuskblade)
 	{
@@ -1636,9 +1676,7 @@ int CheckSecondaryPrC(object oPC = OBJECT_SELF)
 		if (GetHasFeat(FEAT_UNSEEN_SPELLCASTING_DUSKBLADE)) return TRUE;
 		if (GetHasFeat(FEAT_VIRTUOSO_SPELLCASTING_DUSKBLADE)) return TRUE;
 		if (GetHasFeat(FEAT_WILDMAGE_SPELLCASTING_DUSKBLADE)) return TRUE;
-		if (GetHasFeat(FEAT_WWOC_SPELLCASTING_DUSKBLADE)) return TRUE;
-	
-		
+		if (GetHasFeat(FEAT_WWOC_SPELLCASTING_DUSKBLADE)) return TRUE;		
 	}
 	if (bSorcerer)
 	{
@@ -2161,10 +2199,35 @@ int PRCSpellEffects(object oCaster, object oTarget, int nSpellID, int nSpellLeve
 {
     // Pnp Tensers Transformation
     if(GetPRCSwitch(PRC_PNP_TENSERS_TRANSFORMATION))
-    {
+	{
+        if(GetHasSpellEffect(SPELL_TENSERS_TRANSFORMATION, oCaster))  
+        {  
+            // Allow potions - they are not spell trigger/completion items  
+            object oSpellCastItem = PRCGetSpellCastItem();  
+            if(GetIsObjectValid(oSpellCastItem))  
+            {  
+                int nItemType = GetBaseItemType(oSpellCastItem);  
+                if(nItemType == BASE_ITEM_ENCHANTED_POTION  
+                || nItemType == BASE_ITEM_POTIONS)  
+                {  
+                    // Continue with other checks  
+                }  
+                else  
+                {  
+                    return FALSE; // Block other magic items  
+                }  
+            }  
+            else  
+            {  
+                return FALSE; // Block regular spellcasting  
+            }  
+        }
+	}  		
+/*     {
         if(GetHasSpellEffect(SPELL_TENSERS_TRANSFORMATION, oCaster))
             return FALSE;
-    }
+    } */
+	
     
     // Gaseous Form check
     if(GetHasSpellEffect(SPELL_GASEOUS_FORM, oCaster))
@@ -3284,7 +3347,80 @@ int X2PreSpellCastCode2()
     int bSpellIsHostile = Get2DACache("spells", "HostileSetting", nOrigSpellID) == "1";
     int nSpellbookType = GetSpellbookTypeForClass(nCastingClass);
     int nCasterAlignment = GetAlignmentGoodEvil(oCaster);
-    string sComponent = GetStringUpperCase(Get2DACache("spells", "VS", nSpellID));
+    string sComponent = GetStringUpperCase(Get2DACache("spells", "VS", nSpellID));	
+	
+	//---------------------------------------------------------------------------  
+    // Check for Circle Magic participant sacrifices.  
+    //---------------------------------------------------------------------------  
+    if (GetLocalInt(oCaster, "CircleMagicSacrifice"))  
+    {  
+        object oLeader = GetLocalObject(oCaster, "CircleMagicLeader");  
+        string sCircleClass = GetLocalString(oLeader, "CircleMagicClass");  
+          
+        // Validate class compatibility  
+        if (sCircleClass == "RED_WIZARD" && GetLevelByClass(CLASS_TYPE_RED_WIZARD, oCaster) == 0)  
+        {  
+            FloatingTextStringOnCreature("Only Red Wizards may join this circle.", oCaster);  
+            DeleteLocalInt(oCaster, "CircleMagicSacrifice");  
+            DeleteLocalObject(oCaster, "CircleMagicLeader");  
+            return FALSE;  
+        }  
+        if (sCircleClass == "HATHRAN" && GetLevelByClass(CLASS_TYPE_HATHRAN, oCaster) == 0)  
+        {  
+            FloatingTextStringOnCreature("Only Hathrans may join this circle.", oCaster);  
+            DeleteLocalInt(oCaster, "CircleMagicSacrifice");  
+            DeleteLocalObject(oCaster, "CircleMagicLeader");  
+            return FALSE;  
+        }  
+          
+        // Valid case: record contribution and suppress spell  
+        if (oTarget == oLeader && GetLocalInt(oLeader, "CircleMagicActive"))  
+        {  
+            int nLevel = PRCGetSpellLevelForClass(nSpellID, nCastingClass);  
+            int nTotal = GetLocalInt(oLeader, "CircleMagicTotal") + nLevel;  
+            int nParticipants = GetLocalInt(oLeader, "CircleMagicParticipants") + 1;  
+            SetLocalInt(oLeader, "CircleMagicTotal", nTotal);  
+            SetLocalInt(oLeader, "CircleMagicParticipants", nParticipants);  
+              
+            // Suppress the spell  
+            DeleteLocalInt(oCaster, "CircleMagicSacrifice");  
+            DeleteLocalObject(oCaster, "CircleMagicLeader");  
+            PRCSetUserSpecificSpellScriptFinished();  
+            return FALSE; // Prevents spell effects  
+        }  
+        else  
+        {  
+            FloatingTextStringOnCreature("Invalid target or circle not active.", oCaster);  
+            DeleteLocalInt(oCaster, "CircleMagicSacrifice");  
+            DeleteLocalObject(oCaster, "CircleMagicLeader");  
+            return FALSE;  
+        }  
+    }  
+  
+    //---------------------------------------------------------------------------  
+    // Check for Circle Leader finalization.  
+    //---------------------------------------------------------------------------  
+    if (GetLocalInt(oCaster, "CircleMagicActive"))  
+    {  
+        int nTotal = GetLocalInt(oCaster, "CircleMagicTotal");  
+        int nParticipants = GetLocalInt(oCaster, "CircleMagicParticipants");  
+        if (nParticipants >= 2 && nTotal > 0)  
+        {  
+            // Apply augmentation via caster level adjustment variable  
+            SetLocalInt(oCaster, PRC_CASTERLEVEL_ADJUSTMENT, nTotal / 2);  
+            FloatingTextStringOnCreature("Circle Magic augmentation applied (" + IntToString(nTotal) + " levels).", oCaster);  
+        }  
+        else  
+        {  
+            FloatingTextStringOnCreature("Circle Magic requires at least two participants to apply a bonus.", oCaster);  
+        }  
+        // Clear circle state  
+        DeleteLocalInt(oCaster, "CircleMagicActive");  
+        DeleteLocalInt(oCaster, "CircleMagicTotal");  
+        DeleteLocalString(oCaster, "CircleMagicClass");  
+        DeleteLocalInt(oCaster, "CircleMagicMaxParticipants");  
+        DeleteLocalInt(oCaster, "CircleMagicParticipants");  
+    }	
 
     //---------------------------------------------------------------------------
     // This small addition will check to see if the target is mounted and the
@@ -3366,11 +3502,11 @@ int X2PreSpellCastCode2()
 			ApplyInfusionPoison(oCaster, nItemCL);	
 			nContinue = FALSE;			
 		}
-	}	
+	}
 	
 	//---------------------------------------------------------------------------
-    // No casting while using expertise
-    //---------------------------------------------------------------------------    
+    // No casting while using expertise    
+	//---------------------------------------------------------------------------    
     if(nContinue)
     	if (GetActionMode(oCaster, ACTION_MODE_EXPERTISE) || GetActionMode(oCaster, ACTION_MODE_IMPROVED_EXPERTISE))
 		{
@@ -3757,4 +3893,4 @@ int X2PreSpellCastCode2()
 
 
 // Test main
-//::void main(){}
+//:: void main(){}

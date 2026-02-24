@@ -715,6 +715,34 @@ void _DoReapingMauler(object oPC, object oTarget, int nRounds)
         }    
     }  
 }
+ 
+void _DoChokeHold(object oPC, object oTarget)  
+{  
+    // Size immunity: more than one size larger blocks effect  
+    int nAttackerSize = GetCreatureSize(oPC);  
+    int nTargetSize   = GetCreatureSize(oTarget);  
+    if (nTargetSize > nAttackerSize + 1) return;  
+  
+    // Stunning immunity blocks Choke Hold  
+    if (GetIsImmune(oTarget, IMMUNITY_TYPE_CRITICAL_HIT)) return;  
+  
+    int nDC = 10 + (GetHitDice(oPC) / 2) + GetAbilityModifier(ABILITY_WISDOM, oPC);  
+    if (!FortitudeSave(oTarget, nDC, SAVING_THROW_TYPE_NONE, oPC))  
+    {  
+        SetLocalInt(oTarget, "UnconsciousGrapple", TRUE);  
+		effect eUncon = EffectLinkEffects(EffectSleep(), EffectVisualEffect(VFX_IMP_SLEEP)); 
+		eUncon = EffectLinkEffects(eUncon, EffectKnockdown());
+        float fDur = RoundsToSeconds(d3());  
+        ApplyEffectToObject(DURATION_TYPE_TEMPORARY, ExtraordinaryEffect(eUncon), oTarget, fDur);  
+        FloatingTextStringOnCreature("Choke Hold Success", oPC, FALSE);  
+        DelayCommand(fDur, DeleteLocalInt(oTarget, "UnconsciousGrapple"));  
+  
+        // End the grapple after knocking the target out  
+        EndGrapple(oPC, oTarget);  
+        if (GetLocalInt(oPC, "GrappleOriginator"))  
+            RemoveEventScript(oPC, EVENT_ONHEARTBEAT, "prc_grapple", TRUE, FALSE);  
+    }  
+}
 
 void _PostCharge(object oPC, object oTarget) 
 {
@@ -769,8 +797,27 @@ void _PostCharge(object oPC, object oTarget)
     {
         ApplyEffectToObject(DURATION_TYPE_TEMPORARY, ExtraordinaryEffect(EffectStunned()), oTarget, 6.0);   
     }
-    // Applies to all charges, Thunderstep Boots meld
-    if (GetHasSpellEffect(MELD_THUNDERSTEP_BOOTS, oPC) && nSucceed)
+	
+    // Applies to all charges, Thunderstep Boots meld  
+    if (GetHasSpellEffect(MELD_THUNDERSTEP_BOOTS, oPC) && nSucceed)  
+    {  
+    	int nDice = GetEssentiaInvested(oPC, MELD_THUNDERSTEP_BOOTS) + 1;  
+        ApplyEffectToObject(DURATION_TYPE_INSTANT, SupernaturalEffect(EffectDamage(d4(nDice), DAMAGE_TYPE_SONIC)), oTarget);     
+    	// Check Feet bind (regular or double)  
+    	int nBoundToFeet = FALSE;  
+    	if (GetIsMeldBound(oTarget, MELD_THUNDERSTEP_BOOTS) == CHAKRA_FEET ||  
+    	    GetIsMeldBound(oTarget, MELD_THUNDERSTEP_BOOTS) == CHAKRA_DOUBLE_FEET)  
+    	    nBoundToFeet = TRUE;  
+    	  
+    	if (nBoundToFeet)  
+    	{  
+    		int nDC = GetMeldshaperDC(oPC, CLASS_TYPE_SOULBORN, MELD_THUNDERSTEP_BOOTS);  
+			if(!PRCMySavingThrow(SAVING_THROW_FORT, oTarget, nDC, SAVING_THROW_TYPE_NONE))  
+				ApplyEffectToObject(DURATION_TYPE_TEMPORARY, EffectStunned(), oTarget, 6.0);  
+    	}          
+    }
+	
+/*   if (GetHasSpellEffect(MELD_THUNDERSTEP_BOOTS, oPC) && nSucceed)
     {
     	int nDice = GetEssentiaInvested(oPC, MELD_STRONGHEART_VEST) + 1;
         ApplyEffectToObject(DURATION_TYPE_INSTANT, SupernaturalEffect(EffectDamage(d4(nDice), DAMAGE_TYPE_SONIC)), oTarget);   
@@ -780,12 +827,12 @@ void _PostCharge(object oPC, object oTarget)
 			if(!PRCMySavingThrow(SAVING_THROW_FORT, oTarget, nDC, SAVING_THROW_TYPE_NONE))
 				ApplyEffectToObject(DURATION_TYPE_TEMPORARY, EffectStunned(), oTarget, 6.0);
     	}        
-    } 
+    }  */
     // Applies to all charges, Urskan Greaves meld
     if (GetHasSpellEffect(MELD_URSKAN_GREAVES, oPC) && nSucceed)
     {
     	int nDice = GetEssentiaInvested(oPC, MELD_URSKAN_GREAVES);  
-    	if (GetIsMeldBound(oTarget, MELD_URSKAN_GREAVES) == CHAKRA_FEET)
+    	if (GetIsMeldBound(oTarget, MELD_URSKAN_GREAVES) == CHAKRA_FEET || GetIsMeldBound(oTarget, MELD_URSKAN_GREAVES) == CHAKRA_DOUBLE_FEET)
         	ApplyEffectToObject(DURATION_TYPE_INSTANT, SupernaturalEffect(EffectDamage(d4(nDice), DAMAGE_TYPE_BLUDGEONING)), oTarget);        
     }     
 } 
@@ -812,7 +859,7 @@ void _DoTrampleDamage(object oPC, object oTarget)
 
 void _HeartOfFireGrapple(object oPC, object oTarget)
 {  
-    if (GetIsMeldBound(oTarget, MELD_HEART_OF_FIRE) == CHAKRA_WAIST)
+    if (GetIsMeldBound(oTarget, MELD_HEART_OF_FIRE) == CHAKRA_WAIST || GetIsMeldBound(oTarget, MELD_HEART_OF_FIRE) == CHAKRA_DOUBLE_WAIST)
     {
     	int nEssentia = GetEssentiaInvested(oPC, MELD_HEART_OF_FIRE);
     	ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectDamage(d6(nEssentia), DAMAGE_TYPE_FIRE), oTarget);
@@ -823,7 +870,7 @@ int _TotemAvatar(object oPC, int nCombatMove)
 {
 	int nReturn;
       	
-    if (GetIsMeldBound(oPC, MELD_HEART_OF_FIRE) == CHAKRA_FEET && nCombatMove != COMBAT_MOVE_GRAPPLE)
+    if (GetIsMeldBound(oPC, MELD_HEART_OF_FIRE) == CHAKRA_FEET || GetIsMeldBound(oPC, MELD_HEART_OF_FIRE) == CHAKRA_DOUBLE_FEET && nCombatMove != COMBAT_MOVE_GRAPPLE)
 		nReturn = 4;
     
     if (nCombatMove == COMBAT_MOVE_GRAPPLE ||
@@ -839,7 +886,7 @@ int _UrskanGreaves(object oPC)
 {
 	int nReturn;
 	
-    if (GetIsMeldBound(oPC, MELD_URSKAN_GREAVES) == CHAKRA_TOTEM)
+    if (GetIsMeldBound(oPC, MELD_URSKAN_GREAVES) == CHAKRA_TOTEM || GetIsMeldBound(oPC, MELD_URSKAN_GREAVES) == CHAKRA_DOUBLE_TOTEM)
 		nReturn = 2 + GetEssentiaInvested(oPC, MELD_URSKAN_GREAVES);
     
     return nReturn;
@@ -977,7 +1024,11 @@ int GetCombatMoveCheckBonus(object oPC, int nCombatMove, int nDefender = FALSE, 
     }    
     else if (nDefender)
     {
-        if(GetHasFeat(FEAT_MOUNTAIN_STANCE, oPC)) nBonus += 2;
+		if(GetHasFeat(FEAT_MOUNTAIN_STANCE, oPC)) nBonus += 2;
+		
+		int nStabBonus = GetLocalInt(oPC, "CombatStability_Bonus");  
+        if (nStabBonus > 0) nBonus += nStabBonus;  
+		
         if(GetHasSpellEffect(SPELL_UNMOVABLE, oPC)) nBonus += 20;
         if(GetHasFeat(FEAT_SHIELD_WARD, oPC)) 
         {
@@ -1101,7 +1152,7 @@ void DoCharge(object oPC, object oTarget, int nDoAttack = TRUE, int nGenerateAoO
 		    // Dread Carapace Totem Bind
 		    if(GetIsIncarnumUser(oPC))
 		    {
-				if (GetIsMeldBound(oPC, MELD_DREAD_CARAPACE) == CHAKRA_TOTEM) // CHAKRA_TOTEM
+				if (GetIsMeldBound(oPC, MELD_DREAD_CARAPACE) == CHAKRA_TOTEM || GetIsMeldBound(oPC, MELD_DREAD_CARAPACE) == CHAKRA_DOUBLE_TOTEM) // CHAKRA_TOTEM
 		    	{
 			     	location lTargetLocation = GetLocation(oPC);
 			     	int nSaveDC = GetMeldshaperDC(oPC, CLASS_TYPE_TOTEMIST, MELD_DREAD_CARAPACE); // MELD_DREAD_CARAPACE
@@ -1120,7 +1171,8 @@ void DoCharge(object oPC, object oTarget, int nDoAttack = TRUE, int nGenerateAoO
 			        } 
 		        }
 				   
-		    	if (GetIsMeldBound(oPC, MELD_SPHINX_CLAWS) == CHAKRA_HANDS && !GetIsObjectValid(GetItemInSlot(INVENTORY_SLOT_RIGHTHAND, oPC))) // CHAKRA_HANDS, empty hand
+		    	if (GetIsMeldBound(oPC, MELD_SPHINX_CLAWS) == CHAKRA_HANDS || GetIsMeldBound(oPC, MELD_SPHINX_CLAWS) == CHAKRA_DOUBLE_HANDS && 
+					!GetIsObjectValid(GetItemInSlot(INVENTORY_SLOT_RIGHTHAND, oPC))) // CHAKRA_HANDS, empty hand
 		    		nPounce = TRUE;		        
 		    }         	
         
@@ -1324,7 +1376,7 @@ int DoTrip(object oPC, object oTarget, int nExtraBonus, int nGenerateAoO = TRUE,
         }
 		else // If you fail, enemy gets a counter trip attempt, using Strength  
 		{  
-			if(!nCounterTrip)   
+			if(nCounterTrip)   
 			{  
 				nTargetStat = GetAbilityModifier(ABILITY_STRENGTH, oTarget) + GetCombatMoveCheckBonus(oTarget, COMBAT_MOVE_TRIP, FALSE, TRUE);  
 				FloatingTextStringOnCreature("You have failed on your Trip attempt",oPC, FALSE);  
@@ -1502,7 +1554,35 @@ int DoGrapple(object oPC, object oTarget, int nExtraBonus, int nGenerateAoO = TR
         {
             FloatingTextStringOnCreature("You have successfully grappled " + GetName(oTarget), oPC, FALSE);
             int nBearFang = GetLocalInt(oPC, "BearFangGrapple");
-            SetGrapple(oPC);
+			 
+			SetGrapple(oPC);
+			SetGrapple(oTarget);
+			SetLocalInt(oPC, "GrappleOriginator", TRUE);
+			SetGrappleTarget(oPC, oTarget);  // Move this up from line 1544
+			 
+			effect eHold = EffectCutsceneParalyze();
+			effect eEntangle = EffectVisualEffect(VFX_DUR_SPELLTURNING_R);
+			effect eLink = EffectLinkEffects(eHold, eEntangle);
+			 
+			if (!GetLocalInt(oPC, "Flay_Grapple")) 
+				ApplyEffectToObject(DURATION_TYPE_TEMPORARY, ExtraordinaryEffect(eLink), oPC, 9999.0);
+			ApplyEffectToObject(DURATION_TYPE_TEMPORARY, ExtraordinaryEffect(eLink), oTarget, 9999.0);
+			 
+			nSucceed = TRUE;
+			 
+			if (nBearFang) 
+			{
+				DelayCommand(0.1, PerformAttack(oTarget, oPC, eNone, 0.0, -4, 0, 0, "Bear Fang Attack Hit", "Bear Fang Attack Miss")); 
+				DeleteLocalInt(oPC, "BearFangGrapple");
+			}
+			else
+			{
+				object oWeap = GetItemInSlot(INVENTORY_SLOT_CWEAPON_R, oPC);
+				effect eDam = GetAttackDamage(oTarget, oPC, oWeap, GetWeaponBonusDamage(oWeap, oTarget), GetMagicalBonusDamage(oPC, oTarget));
+				DelayCommand(0.1, ApplyEffectToObject(DURATION_TYPE_INSTANT, eDam, oTarget));  // Delay damage
+			} 
+			
+/*             SetGrapple(oPC);
             SetGrapple(oTarget);
             SetLocalInt(oPC, "GrappleOriginator", TRUE);
             effect eHold = EffectCutsceneParalyze();
@@ -1526,7 +1606,7 @@ int DoGrapple(object oPC, object oTarget, int nExtraBonus, int nGenerateAoO = TR
                 effect eDam = GetAttackDamage(oTarget, oPC, oWeap, GetWeaponBonusDamage(oWeap, oTarget), GetMagicalBonusDamage(oPC, oTarget));
                 ApplyEffectToObject(DURATION_TYPE_INSTANT, eDam, oTarget);
             } 
-			_HeartOfFireGrapple(oPC, oTarget);
+ */			_HeartOfFireGrapple(oPC, oTarget);
             
             // If you kill them with this, best to clean up right away
             if (GetIsDead(oTarget) || !GetIsObjectValid(oTarget)) 
@@ -1794,7 +1874,51 @@ int DoGrappleOptions(object oPC, object oTarget, int nExtraBonus, int nSwitch = 
         else
             FloatingTextStringOnCreature("You have failed your Crushing Weight Attempt",oPC, FALSE);
     }
-    else if (nSwitch == GRAPPLE_PIN)
+    else if (nSwitch == GRAPPLE_PIN)  
+    {  
+        // Pins the target  
+        if (nSuccess)  
+        {  
+            FloatingTextStringOnCreature("You have pinned your target", oPC, FALSE);  
+            SetIsPinned(oTarget);  
+            int nRounds = _CountPinRounds(oTarget); // always increment  
+            int nClass = GetLevelByClass(CLASS_TYPE_REAPING_MAULER, oPC);  
+            if (nClass)  
+            {  
+                _DoReapingMauler(oPC, oTarget, nRounds);  
+            }  
+            else if (GetHasFeat(FEAT_CHOKE_HOLD, oPC))  
+            {  
+                DelayCommand(6.0, _DoChokeHold(oPC, oTarget));  
+            }  
+            if (GetHasFeat(FEAT_EARTHS_EMBRACE, oPC))  
+            {  
+                // Add in unarmed damage  
+                int nDamageSize = FindUnarmedDamage(oPC);  
+  
+                int nDie = StringToInt(Get2DACache("iprp_monstcost", "Die", nDamageSize));  
+                int nNum  = StringToInt(Get2DACache("iprp_monstcost", "NumDice", nDamageSize));  
+                int nRoll;  
+  
+                //Potential die options  
+                if(nDie == 4) nRoll = d4(nNum);  
+                else if(nDie == 6) nRoll = d6(nNum);  
+                else if(nDie == 8) nRoll = d8(nNum);  
+                else if(nDie == 10) nRoll = d10(nNum);  
+                else if(nDie == 12) nRoll = d12(nNum);  
+                else if(nDie == 20) nRoll = d20(nNum);  
+  
+                FloatingTextStringOnCreature("Earth's Embrace chokes the life from your foe", oPC, FALSE);  
+  
+                int nDam = d12() + nRoll;  
+                ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectDamage(nDam, DAMAGE_TYPE_BLUDGEONING), oTarget);  
+                ApplyEffectToObject(DURATION_TYPE_TEMPORARY, ExtraordinaryEffect(EffectACDecrease(4)), oPC, 6.0);  
+            }  
+        }  
+        else  
+            FloatingTextStringOnCreature("You have failed your Grapple Pin Attempt",oPC, FALSE);  
+    }
+/*     else if (nSwitch == GRAPPLE_PIN)
     {
         // Pins the target
         if (nSuccess)
@@ -1807,6 +1931,24 @@ int DoGrappleOptions(object oPC, object oTarget, int nExtraBonus, int nSwitch = 
                 int nRounds = _CountPinRounds(oTarget);
                 _DoReapingMauler(oPC, oTarget, nRounds);
             }
+			if (GetHasFeat(FEAT_CHOKE_HOLD, oPC))  
+			{  
+				int nRounds = GetLocalInt(oTarget, "PinnedRounds");  
+				if (nRounds >= 1)  
+				{  
+					int nDC = 10 + (GetHitDice(oPC) / 2) + GetAbilityModifier(ABILITY_WISDOM, oPC);  
+					if(!FortitudeSave(oTarget, nDC, SAVING_THROW_TYPE_NONE, oPC))  
+					{  
+						SetLocalInt(oTarget, "UnconsciousGrapple", TRUE);  
+						effect eUncon = EffectLinkEffects(EffectStunned(), EffectVisualEffect(VFX_DUR_MIND_AFFECTING_DISABLED));  
+						eUncon = EffectLinkEffects(eUncon, EffectKnockdown());  
+						float fDur = RoundsToSeconds(d3());  
+						ApplyEffectToObject(DURATION_TYPE_TEMPORARY, ExtraordinaryEffect(eUncon), oTarget, fDur);  
+						FloatingTextStringOnCreature("Choke Hold Success", oPC, FALSE);  
+						DelayCommand(fDur, DeleteLocalInt(oTarget, "UnconsciousGrapple"));  
+					}  
+				}  
+			}			
             if (GetHasFeat(FEAT_EARTHS_EMBRACE, oPC))
             {
             	// Add in unarmed damage
@@ -1834,7 +1976,7 @@ int DoGrappleOptions(object oPC, object oTarget, int nExtraBonus, int nSwitch = 
         else
             FloatingTextStringOnCreature("You have failed your Grapple Pin Attempt",oPC, FALSE);
     }  
-    else
+   */  else
     {
         FloatingTextStringOnCreature("DoGrappleOptions: Error, invalid option "+IntToString(nSwitch)+" passed to function by "+GetName(oPC),oPC, FALSE);
         FloatingTextStringOnCreature("DoGrappleOptions: Error, GetGrapple(oPC) "+IntToString(GetGrapple(oPC))+" GetGrapple(oTarget) "+IntToString(GetGrapple(oTarget)),oPC, FALSE);
@@ -1863,7 +2005,7 @@ void DoOverrun(object oPC, object oTarget, location lTarget, int nGenerateAoO = 
     float fLength = GetDistanceBetweenLocations(GetLocation(oPC), lTarget);
     vector vOrigin = GetPosition(oPC);
        
-    if (GetIsMeldBound(oPC, MELD_URSKAN_GREAVES) == CHAKRA_TOTEM) 
+    if (GetIsMeldBound(oPC, MELD_URSKAN_GREAVES) == CHAKRA_TOTEM || GetIsMeldBound(oPC, MELD_URSKAN_GREAVES) == CHAKRA_DOUBLE_TOTEM) 
 		nAvoid = FALSE; 
 	if (GetHasFeat(FEAT_CENTAUR_TRAMPLE, oPC))	
 		nAvoid = FALSE; 
@@ -2317,7 +2459,7 @@ void DoShieldCharge(object oPC, object oTarget, int nSlam = FALSE)
 		// Dread Carapace Totem Bind
 		if(GetIsIncarnumUser(oPC))
 		{
-			if (GetIsMeldBound(oPC, MELD_DREAD_CARAPACE) == CHAKRA_TOTEM) // CHAKRA_TOTEM
+			if (GetIsMeldBound(oPC, MELD_DREAD_CARAPACE) == CHAKRA_TOTEM || GetIsMeldBound(oPC, MELD_DREAD_CARAPACE) == CHAKRA_DOUBLE_TOTEM) // CHAKRA_TOTEM
 			{
 		     	location lTargetLocation = GetLocation(oPC);
 		     	int nSaveDC = GetMeldshaperDC(oPC, CLASS_TYPE_TOTEMIST, MELD_DREAD_CARAPACE); // MELD_DREAD_CARAPACE

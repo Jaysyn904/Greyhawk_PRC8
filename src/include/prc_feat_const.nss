@@ -341,6 +341,16 @@ const int FEAT_FOG_CLOUD_BREATH			= 5434;	//:: Spiretop Dragon
 const int FEAT_LTSENSE 					= 4700;
 const int FEAT_LTBLIND 					= 4701;
 
+const int FEAT_RESIST_SONIC5			= 26398; //:: Shyft
+const int FEAT_SHYFT_ETHEREAL_JAUNT		= 26399;
+
+const int FEAT_MECHA_ELECTRICY_HEALING	= 4431;	//:: Mechanatrix
+const int FEAT_MECHA_SHOCKING_GRASP		= 4432;
+
+const int FEAT_WISPLING_CHANGE_SHAPE	= 4433;	//:: Wispling
+
+const int FEAT_MAELUTH_FIEND_HAMMER		= 4434; //:: Maeluth
+
 const int FEAT_SPELL5  = 4702;
 const int FEAT_SPELL10 = 4420;
 const int FEAT_SPELL11 = 4703;
@@ -404,6 +414,8 @@ const int FEAT_CONSTRICT          = 4740;
 const int FEAT_REGEN5             = 4741;
 const int FEAT_REND               = 4742;
 const int FEAT_RESIST_FIRE5       = 4743;
+const int FEAT_RESIST_COLD5 	  = 4430;
+
 const int FEAT_SUFFOCATION        = 4744;
 const int FEAT_VERYHEROIC         = 4745;
 const int FEAT_VULN_COLD          = 4746;
@@ -966,32 +978,35 @@ const int FEAT_KOB_DRAGONWROUGHT_SR                    = 3855;
 const int FEAT_DRAGON_AUGMENT_STR_1                    	= 3857;
 const int FEAT_DRAGON_AUGMENT_STR_2						= 3858;
 const int FEAT_DRAGON_AUGMENT_STR_3						= 3859;
-const int FEAT_DRAGON_AUGMENT_STR_4 					= 26382;
-const int FEAT_DRAGON_AUGMENT_STR_5 					= 26383;
-const int FEAT_DRAGON_AUGMENT_STR_6 					= 26384;
-const int FEAT_DRAGON_AUGMENT_STR_7 					= 26385;
-const int FEAT_DRAGON_AUGMENT_STR_8 					= 26386;
-const int FEAT_DRAGON_AUGMENT_STR_9 					= 26387;
+const int FEAT_DRAGON_AUGMENT_STR_4 					= 25645;
+const int FEAT_DRAGON_AUGMENT_STR_5 					= 25646;
+const int FEAT_DRAGON_AUGMENT_STR_6 					= 25647;
+const int FEAT_DRAGON_AUGMENT_STR_7 					= 25648;
+const int FEAT_DRAGON_AUGMENT_STR_8 					= 25649;
+const int FEAT_DRAGON_AUGMENT_STR_9 					= 25650;
+const int FEAT_DRAGON_AUGMENT_STR_10 					= 25651;
 
 const int FEAT_DRAGON_AUGMENT_DEX_1                    	= 3860;
 const int FEAT_DRAGON_AUGMENT_DEX_2                    	= 3861;
 const int FEAT_DRAGON_AUGMENT_DEX_3                    	= 3862;
-const int FEAT_DRAGON_AUGMENT_DEX_4 					= 26388;
-const int FEAT_DRAGON_AUGMENT_DEX_5 					= 26389;
-const int FEAT_DRAGON_AUGMENT_DEX_6 					= 26390;
-const int FEAT_DRAGON_AUGMENT_DEX_7 					= 26391;
-const int FEAT_DRAGON_AUGMENT_DEX_8 					= 26392;
-const int FEAT_DRAGON_AUGMENT_DEX_9 					= 26393;
+const int FEAT_DRAGON_AUGMENT_DEX_4 					= 25653;
+const int FEAT_DRAGON_AUGMENT_DEX_5 					= 25654;
+const int FEAT_DRAGON_AUGMENT_DEX_6 					= 25655;
+const int FEAT_DRAGON_AUGMENT_DEX_7 					= 25656;
+const int FEAT_DRAGON_AUGMENT_DEX_8 					= 25657;
+const int FEAT_DRAGON_AUGMENT_DEX_9 					= 25658;
+const int FEAT_DRAGON_AUGMENT_DEX_10 					= 25659;
 
 const int FEAT_DRAGON_AUGMENT_CON_1                    	= 3863;
 const int FEAT_DRAGON_AUGMENT_CON_2                    	= 3864;
 const int FEAT_DRAGON_AUGMENT_CON_3                    	= 3865;
-const int FEAT_DRAGON_AUGMENT_CON_4 					= 26394;
-const int FEAT_DRAGON_AUGMENT_CON_5						= 26395;
-const int FEAT_DRAGON_AUGMENT_CON_6 					= 26396;
-const int FEAT_DRAGON_AUGMENT_CON_7 					= 26397;
-const int FEAT_DRAGON_AUGMENT_CON_8 					= 26398;
-const int FEAT_DRAGON_AUGMENT_CON_9 					= 26399;
+const int FEAT_DRAGON_AUGMENT_CON_4 					= 25661;
+const int FEAT_DRAGON_AUGMENT_CON_5						= 25662;
+const int FEAT_DRAGON_AUGMENT_CON_6 					= 25663;
+const int FEAT_DRAGON_AUGMENT_CON_7 					= 25664;
+const int FEAT_DRAGON_AUGMENT_CON_8 					= 25665;
+const int FEAT_DRAGON_AUGMENT_CON_9 					= 25666;
+const int FEAT_DRAGON_AUGMENT_CON_10 					= 25667;
 
 const int FEAT_CHANNEL_DRACLAWS                        = 3866;
 const int FEAT_PSIONIC_BREATH                          = 3867;
@@ -1320,9 +1335,15 @@ const int FEAT_CLOUDY_CONJURATION                      = 3001;
 const int FEAT_RANGED_RECALL                           = 5187;
 const int FEAT_SOMATIC_WEAPONRY                        = 5186;
 
-// Forgotten Realms Campaign Setting
-const int FEAT_INSCRIBE_RUNE                           = 2462;
-const int EPIC_FEAT_INSCRIBE_EPIC_RUNES                = 2549;
+//:: Forgotten Realms Campaign Setting
+const int FEAT_INSCRIBE_RUNE						= 2462;
+const int EPIC_FEAT_INSCRIBE_EPIC_RUNES				= 2549;
+const int FEAT_CIRCLE_MAGIC							= 4350;
+const int FEAT_CIRCLE_LEADER_RASHEMAN				= 4351;
+const int FEAT_CIRCLE_LEADER_THAYAN					= 4352;
+const int FEAT_GREAT_CIRCLE_LEADER_THAYAN			= 4353;
+const int FEAT_GREAT_CIRCLE_LEADER_RASHEMAN			= 4435;
+
 
 // Miniature Handbook
 const int FEAT_SHIELDMATE                              = 3258;
@@ -1482,9 +1503,13 @@ const int FEAT_VILE_MARTIAL_MINDBLADE     = 3624;
 const int FEAT_VILE_MARTIAL_WHIP          = 3598;
 const int FEAT_VILE_MARTIAL_TRIDENT       = 3599;
 
-// Weapon Focus (Ray)
-const int FEAT_WEAPON_FOCUS_RAY           = 4819;
-const int FEAT_EPIC_WEAPON_FOCUS_RAY      = 4820;
+//:: Spell-like Weapons
+const int FEAT_WEAPON_FOCUS_RAY           	= 4819;
+const int FEAT_EPIC_WEAPON_FOCUS_RAY      	= 4820;
+const int FEAT_IMPROVED_CRITICAL_TOUCH		= 26009;
+const int FEAT_IMPROVED_CRITICAL_RAY		= 26010;
+const int FEAT_WEAPON_FOCUS_TOUCH			= 26011;
+const int FEAT_EPIC_WEAPON_FOCUS_TOUCH		= 26012;
 
 // Battleguard Tempus
 const int TEMPUS_ABILITY_ENHANC1   = 1;
@@ -3025,6 +3050,7 @@ const int FEAT_SPLIT_PSIONIC_RAY                    = 4941;
 const int FEAT_TWIN_POWER                           = 4942;
 const int FEAT_WIDEN_POWER                          = 4943;
 const int FEAT_QUICKEN_POWER                        = 4944;
+const int FEAT_DEFENSIVE_MANIFESTATION				= 2350;
 
 // Sanctified Mind
 const int FEAT_SANCMIND_PARTITION_MIND              = 2231;
@@ -3504,7 +3530,6 @@ const int FEAT_WARLOCK_SHADOWMASTER_SHADES        = 4485;
 const int FEAT_VERMINLORD                         = 5323;
 
 //Master Alchemist and various crafting
-
 const int FEAT_SKILL_FOCUS_ALCHEMY                = 24000;
 const int FEAT_EPIC_SKILL_FOCUS_ALCHEMY           = 24001;
 const int FEAT_MAGICAL_ARTISAN_CRAFT_MAGIC_ARMS   = 24002;
@@ -3917,22 +3942,24 @@ const int FEAT_BRUTAL_THROW					= 2689;
 const int FEAT_MARTIAL_STALKER				= 25998;
 
 // Complete Warrior Feats
-const int FEAT_EXTRA_RAGE                     = 2690;
-const int FEAT_FLYING_KICK                    = 2802;
-const int FEAT_ANVIL_OF_THUNDER               = 5290;
-const int FEAT_HAMMERS_EDGE                   = 5289;
-const int FEAT_HIGH_SWORD_LOW_AXE             = 5288;
-const int FEAT_SPINNING_HALBERD               = 5287;
-const int FEAT_THREE_MOUNTAINS                = 5286;
-const int FEAT_MONKEY_GRIP                    = 5197;
-const int FEAT_CRESCENT_MOON                  = 5194;
-const int FEAT_QUICK_STAFF                    = 5190;
-const int FEAT_RANGED_DISARM				  =	5192;
-const int FEAT_BEAR_FANG                      = 5189;
-const int FEAT_IMPROVED_RAPID_SHOT            = 5188;
-const int FEAT_EARTHS_EMBRACE                 = 5177;
-const int FEAT_SHIELD_CHARGE                  = 3256;
-const int FEAT_SHIELD_SLAM                    = 3257;
+const int FEAT_EXTRA_RAGE				= 2690;
+const int FEAT_FLYING_KICK				= 2802;
+const int FEAT_ANVIL_OF_THUNDER			= 5290;
+const int FEAT_HAMMERS_EDGE				= 5289;
+const int FEAT_HIGH_SWORD_LOW_AXE		= 5288;
+const int FEAT_SPINNING_HALBERD			= 5287;
+const int FEAT_THREE_MOUNTAINS			= 5286;
+const int FEAT_MONKEY_GRIP				= 5197;
+const int FEAT_CRESCENT_MOON			= 5194;
+const int FEAT_QUICK_STAFF				= 5190;
+const int FEAT_RANGED_DISARM			= 5192;
+const int FEAT_BEAR_FANG				= 5189;
+const int FEAT_IMPROVED_RAPID_SHOT		= 5188;
+const int FEAT_EARTHS_EMBRACE			= 5177;
+const int FEAT_SHIELD_CHARGE			= 3256;
+const int FEAT_SHIELD_SLAM				= 3257;
+const int FEAT_FREEZING_THE_LIFEBLOOD	= 26016;
+const int FEAT_CW_PAIN_TOUCH			= 26018;
 
 // CityScape Feats
 const int FEAT_EFFICIENT_DEFENDER             = 5293;
@@ -3957,7 +3984,12 @@ const int FEAT_WAND_MASTERY                   = 5314;
 const int FEAT_MOUNTAIN_STANCE                = 5193;
 
 // Oriental Adventures Feats
-const int FEAT_GREAT_DIPLOMAT                 = 5274;
+const int FEAT_GREAT_DIPLOMAT			= 5274;
+const int FEAT_CHOKE_HOLD				= 26013;
+const int FEAT_FALLING_STAR_STRIKE		= 26014;
+const int FEAT_GREAT_KI_SHOUT			= 26016;
+const int FEAT_KI_SHOUT					= 26017;
+const int FEAT_UNBALANCING_STRIKE		= 26019;
 
 // DungeonScape Feats
 const int FEAT_TRAP_ENGINEER                  = 5292;
@@ -4015,12 +4047,18 @@ const int FEAT_IMPROVED_SHIELD_BASH           = 3250;
 const int FEAT_INVESTIGATOR					  = 25998;
 
 // Player's Handbook II Feats
-const int FEAT_STEADFAST_DETERMINATION		  = 3267;
-const int FEAT_CROSSBOW_SNIPER                = 5311;
-const int FEAT_SHIELD_SPECIALIZATION_LIGHT    = 3251;
-const int FEAT_SHIELD_SPECIALIZATION_HEAVY    = 3252;
-const int FEAT_SHIELD_WARD                    = 3253;
-const int FEAT_AGILE_SHIELD_FIGHTER           = 3254;
+const int FEAT_STEADFAST_DETERMINATION		  	= 3267;
+const int FEAT_CROSSBOW_SNIPER                	= 5311;
+const int FEAT_SHIELD_SPECIALIZATION_LIGHT		= 3251;
+const int FEAT_SHIELD_SPECIALIZATION_HEAVY		= 3252;
+const int FEAT_SHIELD_WARD                    	= 3253;
+const int FEAT_AGILE_SHIELD_FIGHTER           	= 3254;
+const int FEAT_COMBAT_FOCUS 					= 26020;
+const int FEAT_COMBAT_AWARENESS 				= 26021;
+const int FEAT_COMBAT_DEFENSE					= 26022;
+const int FEAT_COMBAT_STABILITY					= 26023;
+const int FEAT_COMBAT_STRIKE					= 26024;
+const int FEAT_COMBAT_VIGOR						= 26025;
 
 // Weapons of Legacy Feats
 const int FEAT_LEAST_LEGACY                   = 5300;
@@ -6334,7 +6372,6 @@ const int FEAT_HIDDEN_TALENT_TELEMPATHICPRO = 25943;
 const int FEAT_HIDDEN_TALENT_THICKSKIN = 25944;
 const int FEAT_HIDDEN_TALENT_VIGOR = 25945;
 const int FEAT_HIDDEN_TALENT_GRIP_IRON = 25946;
-
 
 
 

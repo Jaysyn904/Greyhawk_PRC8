@@ -488,7 +488,7 @@ void DoNaturalWeaponHB(object oPC = OBJECT_SELF)
     if(array_exists(oPC, ARRAY_NAT_SEC_WEAP_RESREF)
         && !GetIsPolyMorphedOrShifted(oPC))
     {
-        DoDebug("prc_inc_nat_hb >> DoNaturalWeaponHB: creature has natural secondary weapons");
+        if(DEBUG) DoDebug("prc_inc_nat_hb >> DoNaturalWeaponHB: creature has natural secondary weapons");
         UpdateSecondaryWeaponSizes(oPC);
         int i;
         while(i < array_get_size(oPC, ARRAY_NAT_SEC_WEAP_RESREF))
@@ -507,7 +507,7 @@ void DoNaturalWeaponHB(object oPC = OBJECT_SELF)
                     if(!GetIsObjectValid(oLimbo))
                         lLimbo = GetStartingLocation();
                     oWeapon = CreateObject(OBJECT_TYPE_ITEM, sResRef, lLimbo);
-					DoDebug(PRC_TEXT_WHITE + "prc_inc_nat_hb >> DoNaturalWeaponHB: creature weapon object found!!!");
+					if(DEBUG) DoDebug(PRC_TEXT_WHITE + "prc_inc_nat_hb >> DoNaturalWeaponHB: creature weapon object found!!!");
                 }
 				
 				// Check for enhancements after creating the weapon object 
